@@ -193,8 +193,8 @@ interface InquiryDraft {
         <p>Ihre Umzugsanfrage wurde erfolgreich an KAFI Transporte übermittelt. Wir melden uns persönlich bei Ihnen.</p>
         <p class="request-summary"><strong>{{ service() }}</strong><br>{{ originCity }} → {{ destCity }}<br>{{ areaSqm ? areaSqm + ' m²' : 'Wohnfläche offen' }} · {{ roomCount ? roomCount + ' Zimmer' : 'Zimmer offen' }}<br>Etage: {{ originFloor ?? 'offen' }} → {{ destinationFloor ?? 'offen' }}<br>Wunschtermin: {{ date }}<br>Alternativen: {{ alternateDates().join(', ') || 'Keine' }}</p>
         <div class="row">
-          <a class="btn ghost dark" href="tel:+491705975430">☎ Anrufen</a>
-          <a class="btn ghost dark" href="https://wa.me/491705975430" target="_blank" rel="noreferrer">WhatsApp</a>
+          <a class="btn ghost dark" href="tel:+491787410656">☎ Anrufen</a>
+          <a class="btn ghost dark" href="https://wa.me/491787410656" target="_blank" rel="noreferrer">WhatsApp</a>
         </div>
       }
     }
@@ -506,7 +506,7 @@ export class EstimateComponent {
       this.clearDraft();
       this.step.set(6);
     } catch {
-      this.submitError.set('Ihre Anfrage konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns telefonisch unter 01705975430.');
+      this.submitError.set('Ihre Anfrage konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns telefonisch unter 01787410656.');
     } finally {
       this.sending.set(false);
     }
