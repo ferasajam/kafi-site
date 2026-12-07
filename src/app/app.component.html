@@ -206,9 +206,12 @@
 
 @if (cookieBanner()) {
   <aside class="cookie-banner" role="dialog" aria-label="Cookie-Einstellungen" aria-describedby="cookie-description">
-    <div>
-      <h2>Cookie-Einstellungen</h2>
-      <p id="cookie-description">Wir verwenden ausschließlich technisch notwendige Browser-Speicher für die Formular-Wiederherstellung und Ihre Auswahl. Optionales Tracking oder Marketing findet nicht statt. Weitere Informationen finden Sie in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+    <div class="cookie-copy">
+      <span class="cookie-icon" aria-hidden="true">🍪</span>
+      <div>
+        <h2>Cookie-Einstellungen</h2>
+        <p id="cookie-description">Wir verwenden ausschließlich notwendige Browser-Speicher für Formularentwürfe und Ihre Auswahl. Es gibt kein optionales Tracking oder Marketing. <a href="/datenschutz/">Mehr erfahren</a></p>
+      </div>
     </div>
     <div class="cookie-actions">
       <button type="button" class="cookie-button secondary" (click)="saveCookieChoice('necessary')">Nur notwendige</button>
