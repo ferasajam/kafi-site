@@ -13,6 +13,31 @@ export class AppComponent {
   scrolled = signal(false);
   modal = signal(false);
   open = signal(-1);
+  cookieBanner = signal(false);
+  cookieChoice = signal('');
+
+  constructor() {
+    try {
+      this.cookieChoice.set(localStorage.getItem('kafi-cookie-choice') || '');
+      this.cookieBanner.set(!this.cookieChoice());
+    } catch {
+      this.cookieBanner.set(true);
+    }
+  }
+
+  saveCookieChoice(choice: 'necessary') {
+    this.cookieChoice.set(choice);
+    try {
+      localStorage.setItem('kafi-cookie-choice', choice);
+    } catch {
+      // The website remains usable if browser storage is unavailable.
+    }
+    this.cookieBanner.set(false);
+  }
+
+  openCookieSettings() {
+    this.cookieBanner.set(true);
+  }
 
   nav = [
     { label: 'Leistungen', href: '#services' },

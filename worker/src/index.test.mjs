@@ -28,6 +28,7 @@ function validPayload(overrides = {}) {
     date: futureDate(),
     alternateDate: '',
     contact: { firstName: 'Firas', lastName: 'Test', phone: '+49123456789', email: 'kunde@example.com' },
+    consents: { privacy: true, terms: true, submittedAt: new Date().toISOString() },
     website: '',
     ...overrides
   };
@@ -148,6 +149,14 @@ test('rejects invalid email addresses without calling Resend', async t => {
 test('rejects services that are not offered by the form', async t => {
   t.mock.method(globalThis, 'fetch', async () => { throw new Error('Unexpected mail send'); });
   const result = await worker.fetch(makeRequest(validPayload({ service: 'Admin access' })), env);
+  assert.equal(result.status, 400);
+});
+
+test('rejects inquiries without required consents', async t => {
+  t.mock.method(globalThis, 'fetch', async () => { throw new Error('Unexpected mail send'); });
+  const result = await worker.fetch(makeRequest(validPayload({
+    consents: { privacy: false, terms: true, submittedAt: new Date().toISOString() }
+  })), env);
   assert.equal(result.status, 400);
 });
 

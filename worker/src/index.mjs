@@ -106,6 +106,11 @@ export default {
     const submittedAlternatives = Array.isArray(payload.alternateDates)
       ? payload.alternateDates.slice(0, 4).map(value => clean(value, 20))
       : clean(payload.alternateDate, 80).split(',').map(value => value.trim()).filter(Boolean);
+    const consents = {
+      privacy: payload.consents?.privacy === true,
+      terms: payload.consents?.terms === true,
+      submittedAt: clean(payload.consents?.submittedAt, 40)
+    };
     const inquiry = {
       service: clean(payload.service, 80),
       origin: {
@@ -151,6 +156,9 @@ export default {
       uniqueAlternatives.size !== inquiry.alternateDates.length ||
       inquiry.alternateDates.some(value => !isFutureDate(value) || value === inquiry.date) ||
       !ALLOWED_SERVICES.has(inquiry.service) ||
+      !consents.privacy ||
+      !consents.terms ||
+      !/^\d{4}-\d{2}-\d{2}T/.test(consents.submittedAt) ||
       !EMAIL_PATTERN.test(inquiry.contact.email) ||
       !PHONE_PATTERN.test(inquiry.contact.phone) ||
       phoneDigits < 7 ||
@@ -173,7 +181,10 @@ export default {
       ['Alternative Termine', inquiry.alternateDates.join(', ') || 'Keine angegeben'],
       ['Name', fullName],
       ['Telefon', inquiry.contact.phone],
-      ['E-Mail', inquiry.contact.email]
+      ['E-Mail', inquiry.contact.email],
+      ['Einwilligung Datenschutz', 'Erteilt'],
+      ['Einwilligung AGB', 'Erteilt'],
+      ['Einwilligung-Zeitpunkt', consents.submittedAt]
     ];
     const text = rows.map(([label, value]) => `${label}: ${value}`).join('\n');
     const htmlRows = rows.map(([label, value]) =>

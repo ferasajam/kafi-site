@@ -38,6 +38,8 @@ interface InquiryDraft {
   surname: string;
   phone: string;
   email: string;
+  privacyConsent: boolean;
+  termsConsent: boolean;
 }
 
 @Component({
@@ -186,6 +188,16 @@ interface InquiryDraft {
         <div class="form-trap" aria-hidden="true">
           <label>Dieses Feld bitte leer lassen<input tabindex="-1" autocomplete="off" [(ngModel)]="website"></label>
         </div>
+        <div class="consent-stack">
+          <label class="consent-check">
+            <input type="checkbox" [(ngModel)]="privacyConsent" (ngModelChange)="saveDraft()">
+            <span>Ich habe die <a href="/datenschutz/" target="_blank" rel="noreferrer">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu. <strong>(Pflicht)</strong></span>
+          </label>
+          <label class="consent-check">
+            <input type="checkbox" [(ngModel)]="termsConsent" (ngModelChange)="saveDraft()">
+            <span>Ich habe die <a href="/agb/" target="_blank" rel="noreferrer">Allgemeinen Geschäftsbedingungen</a> zur Kenntnis genommen. <strong>(Pflicht)</strong></span>
+          </label>
+        </div>
         <p class="form-note">Ihr Entwurf bleibt vorübergehend in diesem Browser-Tab gespeichert und wird nach erfolgreichem Versand gelöscht. Wir verwenden Ihre Angaben zur Bearbeitung Ihrer Umzugsanfrage. Details finden Sie in unserer <a href="/datenschutz/" target="_blank" rel="noreferrer">Datenschutzerklärung</a>.</p>
       }
       @case (6) {
@@ -251,6 +263,8 @@ export class EstimateComponent {
   phone = '';
   email = '';
   website = '';
+  privacyConsent = false;
+  termsConsent = false;
   Math = Math;
   readonly today = this.getToday();
 
@@ -291,6 +305,8 @@ export class EstimateComponent {
       this.surname = typeof draft.surname === 'string' ? draft.surname : '';
       this.phone = typeof draft.phone === 'string' ? draft.phone : '';
       this.email = typeof draft.email === 'string' ? draft.email : '';
+      this.privacyConsent = draft.privacyConsent === true;
+      this.termsConsent = draft.termsConsent === true;
     } catch {
       this.clearDraft();
     }
@@ -316,7 +332,9 @@ export class EstimateComponent {
       name: this.name,
       surname: this.surname,
       phone: this.phone,
-      email: this.email
+      email: this.email,
+      privacyConsent: this.privacyConsent,
+      termsConsent: this.termsConsent
     };
     try {
       sessionStorage.setItem(this.draftKey, JSON.stringify(draft));
@@ -497,6 +515,11 @@ export class EstimateComponent {
           alternateDate: this.alternateDates().filter(Boolean).join(', '),
           alternateDates: this.alternateDates().filter(Boolean),
           contact: { firstName: this.name, lastName: this.surname, phone: this.phone, email: this.email },
+          consents: {
+            privacy: this.privacyConsent,
+            terms: this.termsConsent,
+            submittedAt: new Date().toISOString()
+          },
           website: this.website
         })
       });
@@ -519,7 +542,7 @@ export class EstimateComponent {
       case 2: return this.validAddress(this.destZip, this.destCity, this.destAddress);
       case 3: return this.validMoveDetails();
       case 4: return this.validDates();
-      case 5: return this.validName(this.name) && this.validName(this.surname) && this.validPhone() && this.validEmail();
+      case 5: return this.validName(this.name) && this.validName(this.surname) && this.validPhone() && this.validEmail() && this.privacyConsent && this.termsConsent;
       default: return true;
     }
   }
